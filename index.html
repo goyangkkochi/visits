@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시딩일정 · 고양꼬치 블로거 방문 일정</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="고양꼬치 직영점 블로거 방문 확정 명단">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시딩일정 · 고양꼬치 블로거 방문 일정">
+<meta property="og:description" content="위례 · 고덕 · 매봉 · 문정 · 압구정 확정 명단">
+<meta property="og:image" content="https://goyangkkochi.github.io/visits/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="시딩일정">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8e1a1a">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ef; --card: #ffffff; --ink: #1d1a17; --sub: #6f675f; --line: #ebe5dd;
+    --brand: #8e1a1a; --brand-soft: #f7e9e6; --ok: #2f7d4f; --ok-soft: #e6f3ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  header { background: var(--brand); color: #fff; padding: 20px 16px 14px; flex: none; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+  header h1 { display: flex; align-items: center; gap: 10px; }
+  header .logo { height: 26px; width: auto; display: block; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .8; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 16px 4px; scrollbar-width: none;
+    background: var(--brand); flex: none; padding-bottom: 12px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px;
+    font-weight: 700; background: rgba(255,255,255,.15); color: #fff; }
+  .tab.on { background: #fff; color: var(--brand); }
+  .tab .n { font-weight: 500; opacity: .7; margin-left: 3px; }
+  main { padding: 8px 16px 40px; max-width: 1120px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 720px) {
+    header, .tabs { padding-left: max(16px, calc((100% - 1088px) / 2)); padding-right: max(16px, calc((100% - 1088px) / 2)); }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  }
+  .bar { display: flex; justify-content: space-between; align-items: flex-end; margin: 20px 0 4px; gap: 12px; }
+  .count { font-size: 17px; font-weight: 700; }
+  .count b { font-size: 36px; font-weight: 800; color: var(--brand); letter-spacing: -1px; margin-right: 2px; }
+  .breakdown { margin-top: 2px; font-size: 14px; color: var(--sub); font-weight: 500; }
+  .breakdown b { color: var(--ink); font-weight: 700; }
+  .copy { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 12px;
+    font: inherit; font-size: 13px; font-weight: 700; color: var(--brand); }
+  .day { margin: 22px 0 10px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .day .today { font-size: 12px; font-weight: 700; color: #fff; background: var(--brand); border-radius: 6px; padding: 2px 7px; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 0 0 1px var(--line); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .time { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+  .store { font-size: 13px; font-weight: 700; color: var(--brand); background: var(--brand-soft);
+    border-radius: 6px; padding: 3px 8px; }
+  .who { margin-top: 10px; font-size: 17px; font-weight: 700; }
+  .who span { font-weight: 500; color: var(--sub); font-size: 15px; }
+  .row { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  .row .k { flex: 0 0 44px; white-space: nowrap; color: var(--sub); font-size: 13px; padding-top: 1px; }
+  .menu { font-weight: 500; }
+  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn { flex: 1; text-align: center; text-decoration: none; border-radius: 10px; padding: 11px 0;
+    font-size: 14px; font-weight: 700; }
+  .call { background: var(--brand); color: #fff; }
+  .blog { background: var(--ok-soft); color: var(--ok); }
+  .done { opacity: .55; }
+  .badge { font-size: 12px; color: var(--ok); font-weight: 700; margin-left: 6px; }
+  .empty { text-align: center; color: var(--sub); padding: 48px 0; font-size: 15px; }
+  details { margin-top: 26px; }
+  summary { color: var(--sub); font-size: 14px; font-weight: 700; cursor: pointer; padding: 8px 0; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  /* 한 줄 목록 + 눌러서 펼치기 (아이폰 카톡은 안쪽 스크롤이 안 돼서 길이를 줄임) */
+  .grid { grid-template-columns: 1fr !important; gap: 6px !important; }
+  details.item { margin: 0; background: var(--card); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+  details.item > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+    color: var(--ink); font-size: 15px; font-weight: 500; cursor: pointer; }
+  details.item > summary::-webkit-details-marker { display: none; }
+  details.item .t { flex: none; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; min-width: 50px; }
+  details.item .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  details.item .nm { font-weight: 700; font-size: 15px; }
+  details.item .pp { color: var(--sub); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  details.item .tags { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  details.item .store { font-size: 12px; padding: 2px 7px; }
+  details.item .mt { font-size: 12px; font-weight: 700; color: var(--ok); }
+  details.item .chev { flex: none; color: var(--sub); font-size: 12px; transition: transform .15s; }
+  details.item[open] .chev { transform: rotate(180deg); }
+  details.item[open] { box-shadow: 0 0 0 2px var(--brand); }
+  details.item .body { padding: 0 12px 12px; border-top: 1px solid var(--line); }
+  details.item .row { margin-top: 8px; font-size: 14px; }
+  details.item .actions { margin-top: 10px; }
+  details.item .btn { padding: 9px 0; font-size: 13px; }
+  details.item .badge { font-style: normal; margin-left: 4px; }
+  .day { margin: 16px 0 6px; font-size: 14px; }
+  @media (max-width: 560px) {
+    header { padding: 16px 14px 10px; }
+    .tabs { padding: 10px 14px 10px; }
+    main { padding: 4px 12px 24px; }
+    .bar { margin: 14px 0 2px; }
+    .count b { font-size: 30px; }
+  }
+  .tabs { position: sticky; top: 0; z-index: 3; }
+  .reload { border: 0; background: none; color: #fff; opacity: .85; font: inherit; font-size: 13px; text-decoration: underline; padding: 0; margin-left: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><img class="logo" alt="고양꼬치" src="data:image/png;base64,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"><span>블로거 방문 일정</span></h1>
+  <p id="updated">불러오는 중…</p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"><div class="empty">불러오는 중…</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORES = ['위례점', '고덕상일동역점', '매봉점', '문정점', '압구정점'];
+const LABEL = { '위례점': '위례', '고덕상일동역점': '고덕', '매봉점': '매봉', '문정점': '문정', '압구정점': '압구정' };
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+let all = [], current = '전체';
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function dayKey(t) { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
+function dayLabel(t) { const d = new Date(t); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ')'; }
+function timeLabel(t) { const d = new Date(t); const h = d.getHours(), m = d.getMinutes();
+  return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + String(m).padStart(2, '0'); }
+function hhmm(t) { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+
+function renderTabs() {
+  const count = s => all.filter(v => v.at >= startOfToday() && (s === '전체' || v.store === s)).length;
+  document.getElementById('tabs').innerHTML = ['전체'].concat(STORES).map(s =>
+    '<button class="tab' + (s === current ? ' on' : '') + '" data-s="' + s + '">' + (LABEL[s] || s) +
+    '<span class="n">' + count(s) + '</span></button>').join('');
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { current = b.dataset.s; renderTabs(); render(); });
+}
+function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+
+function menuTag(m) {
+  m = String(m || '');
+  if (m.indexOf('꿔바로우') >= 0) return '꿔바로우';
+  if (m.indexOf('지삼선') >= 0 || m.indexOf('가지') >= 0) return '지삼선';
+  return m ? '메뉴' : '메뉴 미정';
+}
+function card(v) {
+  const tel = String(v.phone || '').replace(/[^0-9]/g, '');
+  const done = v.status === '방문완료';
+  return '<details class="item' + (done ? ' done' : '') + '"><summary>' +
+      '<span class="t">' + hhmm(v.at) + '</span>' +
+      '<span class="mid"><span class="nm">' + esc(v.name) + (done ? ' <i class="badge">방문완료</i>' : '') + '</span>' +
+        '<span class="pp">' + esc(v.people) + '</span></span>' +
+      '<span class="tags"><span class="store">' + esc(LABEL[v.store] || v.store) + '</span>' +
+        '<span class="mt">' + menuTag(v.menu) + '</span></span>' +
+      '<span class="chev">▾</span>' +
+    '</summary><div class="body">' +
+      '<div class="row"><div class="k">인원</div><div>' + esc(v.people) + '</div></div>' +
+      '<div class="row"><div class="k">연락처</div><div>' + esc(v.phone) + '</div></div>' +
+      '<div class="row"><div class="k">메뉴</div><div class="menu">' + esc(v.menu || '미정') + '</div></div>' +
+      '<div class="actions">' +
+        (tel ? '<a class="btn call" href="tel:' + tel + '">전화 걸기</a>' : '') +
+        (v.blog ? '<a class="btn blog" href="' + esc(v.blog) + '" target="_blank" rel="noopener">블로그 보기</a>' : '') +
+      '</div></div></details>';
+}
+
+function group(list) {
+  let html = '', key = '';
+  const today = dayKey(Date.now());
+  list.forEach(v => {
+    const k = dayKey(v.at);
+    if (k !== key) {
+      if (key) html += '</div>';
+      key = k;
+      html += '<div class="day">' + dayLabel(v.at) + (k === today ? '<span class="today">오늘</span>' : '') + '</div><div class="grid">';
+    }
+    html += card(v);
+  });
+  return key ? html + '</div>' : html;
+}
+
+function render() {
+  const list = all.filter(v => current === '전체' || v.store === current);
+  const up = list.filter(v => v.at >= startOfToday());
+  const past = list.filter(v => v.at < startOfToday()).reverse();
+  const t0 = startOfToday(), day = 86400000;
+  const dow = (new Date(t0).getDay() + 6) % 7; // 월=0
+  const nextMon = t0 + (7 - dow) * day, nextNextMon = nextMon + 7 * day;
+  const nToday = up.filter(v => v.at < t0 + day).length;
+  const nThis = up.filter(v => v.at < nextMon).length;
+  const nNext = up.filter(v => v.at >= nextMon && v.at < nextNextMon).length;
+  let html = '<div class="bar"><div><div class="count">예정 <b>' + up.length + '</b>팀</div>' +
+    '<div class="breakdown">오늘 <b>' + nToday + '</b> · 이번 주 <b>' + nThis + '</b> · 다음 주 <b>' + nNext + '</b></div></div>' +
+    (up.length ? '<button class="copy" id="copy">복사</button>' : '') + '</div>';
+  html += up.length ? group(up) : '<div class="empty">예정된 방문이 없어요 🐑</div>';
+  if (past.length) html += '<details><summary>지난 방문 ' + past.length + '팀</summary>' + group(past) + '</details>';
+  document.getElementById('main').innerHTML = html;
+  const c = document.getElementById('copy'); if (c) c.onclick = () => copyReport(up);
+}
+
+function copyReport(up) {
+  const nums = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+  const stores = current === '전체' ? STORES : [current];
+  const parts = stores.map(s => {
+    const vs = up.filter(v => v.store === s);
+    if (!vs.length) return '';
+    return '[고양꼬치 ' + s + ' 블로거 방문 일정]\n\n' + vs.map((v, i) => {
+      const d = new Date(v.at);
+      return nums[i] + ' ' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + DOW[d.getDay()] + ') ' + hhmm(v.at) + '\n' +
+        v.name + ' / ' + v.people + ' / ' + v.phone + '\n제공 메뉴: ' + (v.menu || '미정');
+    }).join('\n\n');
+  }).filter(Boolean);
+  const text = parts.join('\n\n\n');
+  navigator.clipboard.writeText(text).then(() => toast('복사했어요. 카톡에 붙여넣기 하세요'), () => {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); t.remove(); toast('복사했어요');
+  });
+}
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+
+const DATA_URL = 'https://script.google.com/macros/s/AKfycbzPzSQx24acnCJtFFr0tPyv-A6RorIEEaNVVLPkSnIhaUniEHavlit4-KHV02gYBS3K/exec?format=json';
+function viewKey() {
+  const m = location.hash.match(/k=([A-Za-z0-9_-]+)/);
+  if (m) { try { localStorage.setItem('vk', m[1]); } catch (e) {} return m[1]; }
+  try { return localStorage.getItem('vk') || ''; } catch (e) { return ''; }
+}
+function load() {
+  fetch(DATA_URL + '&k=' + encodeURIComponent(viewKey()), { credentials: 'omit' }).then(r => r.json()).then(data => {
+    if (data && data.error) {
+      document.getElementById('updated').textContent = '';
+      document.getElementById('main').innerHTML = '<div class="empty">링크가 올바르지 않아요.<br>카톡으로 받은 링크로 다시 열어 주세요.</div>';
+      return;
+    }
+    all = data || [];
+    const n = new Date();
+    document.getElementById('updated').innerHTML = '확정된 방문만 보여요 · ' + (n.getMonth() + 1) + '/' + n.getDate() + ' ' + hhmm(n.getTime()) + ' 기준 <button class="reload" onclick="load()">새로고침</button>';
+    renderTabs(); render();
+  }).catch(() => {
+    document.getElementById('main').innerHTML = '<div class="empty">불러오지 못했어요. 새로고침 해주세요.</div>';
+  });
+}
+load();
+</script>
+</body>
+</html>
