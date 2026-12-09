@@ -108,6 +108,11 @@
     .count b { font-size: 30px; }
   }
   .tabs { position: sticky; top: 0; z-index: 3; }
+  .wk { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 0; padding: 0 0 6px; border-bottom: 2px solid var(--brand); }
+  .wk .wn { font-size: 16px; font-weight: 800; color: var(--brand); }
+  .wk .wr { font-size: 13px; color: var(--sub); font-weight: 500; }
+  .wk .wc { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .wk + .day { margin-top: 10px; }
   .reload { border: 0; background: none; color: #fff; opacity: .85; font: inherit; font-size: 13px; text-decoration: underline; padding: 0; margin-left: 6px; }
 </style>
 </head>
@@ -196,7 +201,16 @@ function render() {
   let html = '<div class="bar"><div><div class="count">예정 <b>' + up.length + '</b>팀</div>' +
     '<div class="breakdown">오늘 <b>' + nToday + '</b> · 이번 주 <b>' + nThis + '</b> · 다음 주 <b>' + nNext + '</b></div></div>' +
     (up.length ? '<button class="copy" id="copy">복사</button>' : '') + '</div>';
-  html += up.length ? group(up) : '<div class="empty">예정된 방문이 없어요 🐑</div>';
+  const fmt = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
+  const weeks = [
+    ['이번 주', fmt(nextMon - 7 * day) + ' ~ ' + fmt(nextMon - day), up.filter(v => v.at < nextMon)],
+    ['다음 주', fmt(nextMon) + ' ~ ' + fmt(nextNextMon - day), up.filter(v => v.at >= nextMon && v.at < nextNextMon)],
+    ['그 이후', '', up.filter(v => v.at >= nextNextMon)]
+  ];
+  html += up.length ? weeks.filter(w => w[2].length).map(w =>
+      '<div class="wk"><span class="wn">' + w[0] + '</span><span class="wr">' + w[1] + '</span><span class="wc">' + w[2].length + '팀</span></div>' +
+      group(w[2])).join('')
+    : '<div class="empty">예정된 방문이 없어요 🐑</div>';
   if (past.length) html += '<details><summary>지난 방문 ' + past.length + '팀</summary>' + group(past) + '</details>';
   document.getElementById('main').innerHTML = html;
   const c = document.getElementById('copy'); if (c) c.onclick = () => copyReport(up);
