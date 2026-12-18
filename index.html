@@ -139,13 +139,15 @@ function timeLabel(t) { const d = new Date(t); const h = d.getHours(), m = d.get
 function hhmm(t) { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 
 function renderTabs() {
-  const count = s => all.filter(v => v.at >= startOfToday() && (s === '전체' || v.store === s)).length;
+  const count = s => all.filter(v => v.at >= startOfToday() && v.at < showUntil() && (s === '전체' || v.store === s)).length;
   document.getElementById('tabs').innerHTML = ['전체'].concat(STORES).map(s =>
     '<button class="tab' + (s === current ? ' on' : '') + '" data-s="' + s + '">' + (LABEL[s] || s) +
     '<span class="n">' + count(s) + '</span></button>').join('');
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { current = b.dataset.s; renderTabs(); render(); });
 }
 function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+// 이번 주·다음 주만 보여 준다 (사용자 지시 2026-12-18). 그 이후 일정은 다음 주가 되면 자동으로 나타남
+function showUntil() { const t0 = startOfToday(), dow = (new Date(t0).getDay() + 6) % 7; return t0 + (14 - dow) * 86400000; }
 
 function menuTag(m) {
   m = String(m || '');
@@ -190,7 +192,7 @@ function group(list) {
 
 function render() {
   const list = all.filter(v => current === '전체' || v.store === current);
-  const up = list.filter(v => v.at >= startOfToday());
+  const up = list.filter(v => v.at >= startOfToday() && v.at < showUntil());
   const past = list.filter(v => v.at < startOfToday()).reverse();
   const t0 = startOfToday(), day = 86400000;
   const dow = (new Date(t0).getDay() + 6) % 7; // 월=0
@@ -204,8 +206,7 @@ function render() {
   const fmt = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
   const weeks = [
     ['이번 주', fmt(nextMon - 7 * day) + ' ~ ' + fmt(nextMon - day), up.filter(v => v.at < nextMon)],
-    ['다음 주', fmt(nextMon) + ' ~ ' + fmt(nextNextMon - day), up.filter(v => v.at >= nextMon && v.at < nextNextMon)],
-    ['그 이후', '', up.filter(v => v.at >= nextNextMon)]
+    ['다음 주', fmt(nextMon) + ' ~ ' + fmt(nextNextMon - day), up.filter(v => v.at >= nextMon && v.at < nextNextMon)]
   ];
   html += up.length ? weeks.filter(w => w[2].length).map(w =>
       '<div class="wk"><span class="wn">' + w[0] + '</span><span class="wr">' + w[1] + '</span><span class="wc">' + w[2].length + '팀</span></div>' +
